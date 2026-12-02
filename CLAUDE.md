@@ -196,7 +196,8 @@ directly (`s3ClientAs`).
 ## CI / Release
 
 - `.github/workflows/ci.yaml` — runs on `feature/**`, `bugfix/**`, `hotfix/**`, `release/**`,
-  `dependabot/**`: lint, unit tests + coverage badge, integration tests, Trivy scan, build
+  `dependabot/**`: lint, unit tests + coverage gate, integration tests, Trivy scan, build. All
+  jobs get a read-only token; nothing in `ci.yaml` publishes, since it never runs on `develop`
 - `.github/workflows/release.yaml` — runs on `develop` and `v*` tags: publishes a multi-arch image
   to `ghcr.io/datarocks-ag/seaweedfs-provisioner`; GoReleaser runs on tags only
 - There is no plain-push CI on `develop`/`main` — work lands on prefixed branches via PR
